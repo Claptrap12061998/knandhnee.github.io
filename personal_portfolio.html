@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K. Nandhnee - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .profile-img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .bio {
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-button:hover {
+            color: #667eea;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .experience-item, .education-item, .publication-item {
+            background: #f8f9fa;
+            padding: 1.8rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .date-location {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .experience-item ul, .education-item ul {
+            margin-left: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .experience-item li, .education-item li {
+            margin-bottom: 0.5rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.8rem;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .article-date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .award-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid #667eea30;
+        }
+
+        .award-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .tabs {
+                gap: 0.3rem;
+            }
+
+            .tab-button {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">K. Nandhnee</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>K. Nandhnee</h1>
+        <p>Policy Researcher | Urban Transitions | Development & Labour Studies | Water Governance</p>
+    </section>
+
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div>
+                    <img src="https://via.placeholder.com/250x250/667eea/ffffff?text=K.N" alt="Profile" class="profile-img">
+                </div>
+                <div class="bio">
+                    <p>I am a researcher and policy professional specializing in urban transitions, water governance, and development studies. Currently working as a Senior Research Associate at the Indian School of Public Policy Centre for Urban Transitions, I focus on municipal finance, strategic futures planning, and urban management for rapidly growing cities in India.</p>
+                    <p>My academic background includes an M.Phil. in Law and Governance from JNU, where I conducted research on water governance in Southern Tamil Nadu through the lens of historical political ecology and policy discourse analysis. I am passionate about addressing issues of sustainability, equity, and social justice through research, policy work, and capacity building.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>📧</span>
+                            <a href="mailto:k.nandhnee@gmail.com">k.nandhnee@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📱</span>
+                            <span>+91 8130131657</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>💼</span>
+                            <a href="#">LinkedIn</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="#">Website</a>
+                        </div>
+                    </div>
+                    <div class="skills">
+                        <span class="skill-tag">Policy Research</span>
+                        <span class="skill-tag">Urban Planning</span>
+                        <span class="skill-tag">Water Governance</span>
+                        <span class="skill-tag">Development Economics</span>
+                        <span class="skill-tag">Political Ecology</span>
+                        <span class="skill-tag">Sustainability</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            
+            <div class="tabs">
+                <button class="tab-button active" onclick="openTab(event, 'work')">Work Experience</button>
+                <button class="tab-button" onclick="openTab(event, 'field')">Field Experience</button>
+                <button class="tab-button" onclick="openTab(event, 'volunteering')">Volunteering</button>
+                <button class="tab-button" onclick="openTab(event, 'positions')">Positions of Responsibility</button>
+            </div>
+
+            <div id="work" class="tab-content active">
+                <div class="experience-item">
+                    <h3>Senior Research Associate</h3>
+                    <p class="date-location">Indian School of Public Policy Centre for Urban Transitions | September 2025 - Present</p>
+                    <ul>
+                        <li>Lead author on a policy brief on Municipal Finance in India</li>
+                        <li>Co-author on Strategic Futures Report and Toolkit on policy and planning for rapidly growing small and medium cities in India</li>
+                        <li>Co-designing a training program on Urban Management for local government executives</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Learning Associate</h3>
+                    <p class="date-location">Indian School of Public Policy - Post-Graduate Program in Policy Design & Management | August 2023 - August 2025</p>
+                    <ul>
+                        <li>Academic coordination: Reviewing & Designing Curriculum, setting up systems, and heading a team of Learning Associates (March 2025 - August 2025)</li>
+                        <li>Research Associate at the Case Study Centre for developing policy case studies for teaching policy scholars and practitioners</li>
+                        <li>Associate Editor at the ISPP Policy Review, an online journal focusing on policy issues</li>
+                        <li>Teaching assistant for courses on Policy Writing, Research Methods, Introduction to Public Policy, Governance & Public Administration, Law & Economics, and domains of Environment, Urbanisation, Infrastructure, Technology</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Facilitator</h3>
+                    <p class="date-location">Women's Fund Asia and Global Campaign for Dalit Women | July 2024 - Present</p>
+                    <ul>
+                        <li>Facilitating learning for the Bhoomi Youth Leadership Initiative</li>
+                        <li>Capacity building in organisation development of vernacular grassroot-level women community leaders from historically marginalised communities across South Asia</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Guest Faculty in Economics</h3>
+                    <p class="date-location">Non-Collegiate Women's Education Board, University of Delhi | September 2022 - July 2025</p>
+                    <ul>
+                        <li>Courses: Indian Economic Development and Policy, Microeconomics, and Macroeconomics</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="field" class="tab-content">
+                <div class="experience-item">
+                    <h3>Interpreter</h3>
+                    <p class="date-location">Rainforest Alliance - Certification Body | September 2025</p>
+                    <ul>
+                        <li>Facilitating Rainforest Alliance's efforts in Monitoring and Evaluating Risk-based approaches to forced labour in ESG audits</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Participant - Ranchi Urban Lab</h3>
+                    <p class="date-location">INDE (Integrated Design) and MHT (Mahila Housing SEWA Trust), Ranchi, Jharkhand | July 2022</p>
+                    <ul>
+                        <li>Designed water resilience plans at different spatial scales with practitioners, policy makers, researchers, and community members</li>
+                        <li>Used approaches anchored in participatory mechanisms for fostering equity and social justice in water management</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Intern - Legal Research Team</h3>
+                    <p class="date-location">Foundation for Ecological Security, Anand, Gujarat & The Nature Conservancy, USA | April 2022 - June 2022</p>
+                    <ul>
+                        <li>Conducted socio-legal and policy research on differential socio-economic and cultural values of commons based on stakeholder consultations and FGDs for the Renewable Energy Design and Commons project</li>
+                        <li>Co-authored policy briefs on common resource management, Public Land Protection cell in Rajasthan and other community-led governance policies in India</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Intern - Practice Team</h3>
+                    <p class="date-location">Indian Institute of Human Settlements (IIHS), Chennai, Tamil Nadu | January 2021</p>
+                    <ul>
+                        <li>Translated, transcribed, and undertook preliminary data analysis of in-depth interviews of informal sector workers for a project studying the impact of COVID-19 pandemic in Tamil Nadu</li>
+                        <li>Project undertaken in collaboration with TESF (Transforming Education for Sustainable Futures), UK Global Challenges Research Fund, and University of Bristol</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Field Investigator</h3>
+                    <p class="date-location">Transdisciplinary Research Cluster, JNU, New Delhi | August 2019</p>
+                    <ul>
+                        <li>Undertook fieldwork using time-use surveys and ethnography to study the distribution of time spent on paid and unpaid work of sanitation workers in Gurgaon</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Intern - Skilling Team</h3>
+                    <p class="date-location">SEWA Bharat, All India Federation of Self-Employed Women's Federation, New Delhi | July 2019</p>
+                    <ul>
+                        <li>Facilitated the capacity building and placement process for SEWA's computer skills program initiative for young women from low-income neighbourhoods</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Field Surveyor</h3>
+                    <p class="date-location">Society for Social and Economic Research, New Delhi | April 2019</p>
+                    <ul>
+                        <li>Part of household field survey team collecting data on factory workers residing in Faridabad, assessing their working and living conditions</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Facilitator - Multi-Criteria Mapping Workshop</h3>
+                    <p class="date-location">The University of Sussex, UK & the Madras Institute of Development Studies, Chennai | December 2018</p>
+                    <ul>
+                        <li>Documented the living and working conditions of farmers from Arani, Tamil Nadu</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="volunteering" class="tab-content">
+                <div class="experience-item">
+                    <h3>Field-Assistant to a Gandhi Fellow</h3>
+                    <p class="date-location">Sanjhi Project, Gandhi Fellowship Program, Sari village, Rajasthan | January 2019</p>
+                    <ul>
+                        <li>Facilitated the use of government school Buildings as a Learning Aid (BALA)</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Facilitator at National-Level Workshop</h3>
+                    <p class="date-location">All India Network of Sex Workers & Médecins Sans Frontières, New Delhi | March 2019</p>
+                    <ul>
+                        <li>Raised awareness of Hepatitis amongst multiple stakeholders in sex work</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Intern at Non-Governmental Organisation</h3>
+                    <p class="date-location">Umeed NGO, New Delhi | January 2018 - February 2018</p>
+                    <ul>
+                        <li>Setting up document registration camps, awareness campaigns on gender-based violence</li>
+                        <li>Tutoring children from informal migrant settlements in Delhi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="positions" class="tab-content">
+                <div class="experience-item">
+                    <h3>Elected as Student-Faculty Coordinator</h3>
+                    <p class="date-location">Centre for Informal Sector and Labour Studies, JNU | 2019-2020</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Treasurer, National Cadet Corps Union</h3>
+                    <p class="date-location">Lady Shri Ram College for Women | 2016-2017</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Tamil Language Editor for College Magazine & Event Head, Econvista</h3>
+                    <p class="date-location">Lady Shri Ram College for Women | 2017-2018</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Head Cadet, Road Safety Patrol</h3>
+                    <p class="date-location">Vidya Mandir Senior Secondary School, Mylapore, Chennai | 2014-2015</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <h3>M.Phil. in Law and Governance</h3>
+                <p class="date-location">Centre for the Study of Law and Governance, Jawaharlal Nehru University, New Delhi | July 2023</p>
+                <p><strong>University Grants Commission Junior Research Fellow</strong></p>
+                <p><strong>Thesis:</strong> "Analysing Water Governance: The Case of Southern Tamil Nadu, India"</p>
+                <ul>
+                    <li>A historical political ecology and policy discourse analysis of water governance, examining the intersections of sustainability, conservation, (in)equity, and justice [80% - First Class]</li>
+                </ul>
+            </div>
+
+            <div class="education-item">
+                <h3>Post-Graduate Diploma in Sustainability Sciences</h3>
+                <p class="date-location">Indira Gandhi National Open University, New Delhi | July 2023</p>
+            </div>
+
+            <div class="education-item">
+                <h3>M.A. Development and Labour Studies</h3>
+                <p class="date-location">Centre for Informal Sector and Labour Studies, Jawaharlal Nehru University, New Delhi | 2018-2020</p>
+                <p><strong>Seminar Paper:</strong> "Discriminatory Access to Irrigation: Caste-Class Dynamics in Rural TN"</p>
+                <ul>
+                    <li>A socio-economic analysis of the discriminatory access to surface and groundwater for households, based on their caste status in rural Tamil Nadu [72.25% - First Class]</li>
+                </ul>
+            </div>
+
+            <div class="education-item">
+                <h3>Diploma in Conflict Transformation and Peace Building</h3>
+                <p class="date-location">Aung San Suu Kyi Peace Centre, Lady Shri Ram College for Women, University of Delhi | 2017-2018</p>
+                <p><strong>Dissertation:</strong> "The Violence of Development in Contemporary Times"</p>
+                <ul>
+                    <li>Explored different notions and structural violence of development from the lens of migrant domestic workers and middle-income youth [75% - First Class]</li>
+                </ul>
+            </div>
+
+            <div class="education-item">
+                <h3>B.A. Economics (Honours)</h3>
+                <p class="date-location">Lady Shri Ram College for Women, University of Delhi | 2015-2018</p>
+                <p>[7.23/10 CGPA]</p>
+            </div>
+        </section>
+
+        <section id="publications">
+            <h2>Publications & Presentations</h2>
+
+            <div class="publication-item">
+                <h3>Sustainability and Economic Growth: A Zero Sum Game?</h3>
+                <p class="date-location">ISPP Policy Hub Blog | 15 September 2025</p>
+                <p>Nandhnee K</p>
+            </div>
+
+            <div class="publication-item">
+                <h3>Untouching the Groundwater: Public Policy, Socio-economic Inequality, and Sustainability</h3>
+                <p class="date-location">Dadabhai Naoroji Conference on Inequality, National Institute for Advanced Studies, Bangalore | 2022</p>
+                <ul>
+                    <li>Presented in the Climate Change and Inequality Panel, tracing the history, politics and legalities of groundwater governance in Tamil Nadu and its consequent impact on equity and sustainability</li>
+                </ul>
+            </div>
+
+            <div class="publication-item">
+                <h3>Neoliberal Reforms, Urbanisation, and the Metabolic Rift: The Case of Drought and Deluge in Chennai's IT Corridor</h3>
+                <p class="date-location">Multiple Conferences | 2022</p>
+                <ul>
+                    <li>RC21: Ordinary Cities in Extraordinary Times, Athens, 2022 (selected but declined due to financial constraints)</li>
+                    <li>Annual Research on Cities Summit, XIM University, Bhubaneswar, 2022</li>
+                    <li>International Conference on Urban Green Transitions: Decoding Opportunities and Challenges</li>
+                </ul>
+                <p>Paper explored structural water issues and spatial contradictions in peri-urban Chennai</p>
+            </div>
+
+            <div class="publication-item">
+                <h3>Contract Farming in India: Expropriation of Nature and Dispossession of the Poor</h3>
+                <p class="date-location">Annual Conference of the Indian Political Economy Association | 2020</p>
+                <ul>
+                    <li>Political ecology analysis of contract farming in India and other developing countries</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="awards">
+            <h2>Awards & Distinctions</h2>
+            
+            <div class="awards-grid">
+                <div class="award-card">
+                    <h4>UGC NET-JRF Qualification</h4>
+                    <p class="date-location">University Grants Commission, Ministry of Education, India | 2021</p>
+                    <p>National Eligibility Test for Assistant Professorship and Junior Research Fellowship in Economics/Development Studies/Applied and Development Economics</p>
+                </div>
+
+                <div class="award-card">
+                    <h4>National Rank 3 - M.Phil Law and Governance</h4>
+                    <p class="date-location">Jawaharlal Nehru University | 2020</p>
+                </div>
+
+                <div class="award-card">
+                    <h4>National Rank 2 - MA Development & Labour Studies</h4>
+                    <p class="date-location">Jawaharlal Nehru University | 2018</p>
+                </div>
+
+                <div class="award-card">
+                    <h4>National Rank 2 - MA Development Studies</h4>
+                    <p class="date-location">Tata Institute of Social Science, Mumbai | 2018</p>
+                </div>
+
+                <div class="award-card">
+                    <h4>Outstanding Academic Performance</h4>
+                    <p class="date-location">Ministry of Human Resource Development, Govt. of India | 2013 & 2015</p>
+                    <p>Letter of Appreciation for 10/10 CGPA in Class 10 and 96.4% in Class 10+2. Certificate of merit for top 0.1 percentile nationally in Economics Board Exam</p>
+                </div>
+
+                <div class="award-card">
+                    <h4>Vaishali Kalyanasundaram Award</h4>
+                    <p class="date-location">Vidya Mandir Senior Secondary School | 2015</p>
+                    <p>Best Student in Art and Culture</p>
+                </div>
+
+                <div class="award-card">
+                    <h4>Bronze Standard - International Award for Young People</h4>
+                    <p class="date-location">2013</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Additional Information</h2>
+            
+            <div class="experience-item">
+                <h3>Extra-Curricular Activities</h3>
+                <ul>
+                    <li><strong>Dancer, Team Nritya Group of Performing Arts:</strong> Represented India in the 35th International Shanghai Tourism Festival 2024; Performed at the Indian President's Residence for Republic Day 2017</li>
+                    <li><strong>Trained Bharatnatyam Dancer:</strong> 20+ years of training, 50+ stage performances</li>
+                    <li><strong>Carnatic Vocal Singer:</strong> 15 years of training</li>
+                    <li><strong>Veena Player:</strong> 6 years of training</li>
+                    <li><strong>Dancer, Choreography Dance Society, LSR:</strong> Won various national group dance competitions in storytelling through contemporary dance (2015-2017)</li>
+                    <li><strong>Other Activities:</strong> Table tennis player, Bharat Scouts & Guides (5 years), won numerous drawing and painting competitions</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Linguistic Proficiency</h3>
+                <p>Proficient in reading, writing, and speaking <strong>English, Hindi, and Tamil</strong></p>
+            </div>
+
+            <a href="#" class="btn">Download Full CV (PDF)</a>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 K. Nandhnee. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabContent, tabButtons;
+            
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            
+            tabButtons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
